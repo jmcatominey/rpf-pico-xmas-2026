@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1 of 5: Flash the light on the Pico | Festive Pico Decoration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="sitename" href="index.html"><span aria-hidden="true">✦</span> Make a Festive Decoration with a Raspberry Pi Pico</a>
+<p class="kicker">Step 1 of 5</p>
+<h1>Flash the light on the Pico</h1>
+</header>
+<nav class="progress" aria-label="Guide pages"><ol><li><a href="index.html"><b>Start</b><span>Start here</span></a></li><li><a href="step-1.html" class="current" aria-current="page"><b>Step 1</b><span>Flash a light</span></a></li><li><a href="step-2.html"><b>Step 2</b><span>Wire an LED</span></a></li><li><a href="step-3.html"><b>Step 3</b><span>Lots of lights</span></a></li><li><a href="step-4.html"><b>Step 4</b><span>Add a tune</span></a></li><li><a href="step-5.html"><b>Step 5</b><span>Build it</span></a></li><li><a href="troubleshooting.html"><b>Help</b><span>Troubleshooting</span></a></li></ol></nav>
+<main>
+<p class="intro">The Pico has its own tiny light built in. In this step you'll write your very first program and make it flash. You don't need any wires yet.</p>
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#s1-1"><span class="tocnum">1.1</span>Find the light</a></li><li><a href="#s1-2"><span class="tocnum">1.2</span>Bring in some tools</a></li><li><a href="#s1-3"><span class="tocnum">1.3</span>Start a loop</a></li><li><a href="#s1-4"><span class="tocnum">1.4</span>Put instructions inside the loop</a></li><li><a href="#s1-5"><span class="tocnum">1.5</span>Why the indentation matters</a></li><li><a href="#s1-6"><span class="tocnum">1.6</span>Run it</a></li></ol></details>
+<section class="card"><h2 id="s1-1"><span class="secnum">1.1</span>Find the light</h2>
+<figure class="diagram"><svg viewBox="0 0 560 210" role="img" aria-label="Raspberry Pi Pico showing the built-in LED" xmlns="http://www.w3.org/2000/svg">
+<rect x="150" y="70" width="320" height="90" rx="8" fill="#2e7d4f" stroke="#1d5a40" stroke-width="2"/>
+<rect x="118" y="98" width="42" height="34" rx="4" fill="#bfc5ca" stroke="#6f7a84" stroke-width="2"/>
+<circle cx="170" cy="80" r="3.5" fill="#d9c27a"/><circle cx="170" cy="150" r="3.5" fill="#d9c27a"/><circle cx="185" cy="80" r="3.5" fill="#d9c27a"/><circle cx="185" cy="150" r="3.5" fill="#d9c27a"/><circle cx="200" cy="80" r="3.5" fill="#d9c27a"/><circle cx="200" cy="150" r="3.5" fill="#d9c27a"/><circle cx="215" cy="80" r="3.5" fill="#d9c27a"/><circle cx="215" cy="150" r="3.5" fill="#d9c27a"/><circle cx="230" cy="80" r="3.5" fill="#d9c27a"/><circle cx="230" cy="150" r="3.5" fill="#d9c27a"/><circle cx="245" cy="80" r="3.5" fill="#d9c27a"/><circle cx="245" cy="150" r="3.5" fill="#d9c27a"/><circle cx="260" cy="80" r="3.5" fill="#d9c27a"/><circle cx="260" cy="150" r="3.5" fill="#d9c27a"/><circle cx="275" cy="80" r="3.5" fill="#d9c27a"/><circle cx="275" cy="150" r="3.5" fill="#d9c27a"/><circle cx="290" cy="80" r="3.5" fill="#d9c27a"/><circle cx="290" cy="150" r="3.5" fill="#d9c27a"/><circle cx="305" cy="80" r="3.5" fill="#d9c27a"/><circle cx="305" cy="150" r="3.5" fill="#d9c27a"/><circle cx="320" cy="80" r="3.5" fill="#d9c27a"/><circle cx="320" cy="150" r="3.5" fill="#d9c27a"/><circle cx="335" cy="80" r="3.5" fill="#d9c27a"/><circle cx="335" cy="150" r="3.5" fill="#d9c27a"/><circle cx="350" cy="80" r="3.5" fill="#d9c27a"/><circle cx="350" cy="150" r="3.5" fill="#d9c27a"/><circle cx="365" cy="80" r="3.5" fill="#d9c27a"/><circle cx="365" cy="150" r="3.5" fill="#d9c27a"/><circle cx="380" cy="80" r="3.5" fill="#d9c27a"/><circle cx="380" cy="150" r="3.5" fill="#d9c27a"/><circle cx="395" cy="80" r="3.5" fill="#d9c27a"/><circle cx="395" cy="150" r="3.5" fill="#d9c27a"/><circle cx="410" cy="80" r="3.5" fill="#d9c27a"/><circle cx="410" cy="150" r="3.5" fill="#d9c27a"/><circle cx="425" cy="80" r="3.5" fill="#d9c27a"/><circle cx="425" cy="150" r="3.5" fill="#d9c27a"/><circle cx="440" cy="80" r="3.5" fill="#d9c27a"/><circle cx="440" cy="150" r="3.5" fill="#d9c27a"/><circle cx="455" cy="80" r="3.5" fill="#d9c27a"/><circle cx="455" cy="150" r="3.5" fill="#d9c27a"/>
+<rect x="178" y="106" width="13" height="9" rx="2" fill="#7CFC9A" stroke="#2a7a3a"/>
+<circle cx="184.5" cy="110.5" r="15" fill="none" stroke="#b3202f" stroke-width="2.5"/>
+<line x1="190" y1="96" x2="215" y2="38" stroke="#b3202f" stroke-width="1.5"/>
+<text x="220" y="36" class="t b" fill="#b3202f">The built-in light (LED)</text>
+<rect x="320" y="102" width="46" height="28" rx="2" fill="#1b1b1b"/><text x="343" y="121" class="t xs w" text-anchor="middle">chip</text>
+<line x1="80" y1="180" x2="122" y2="130" stroke="#6f7a84" stroke-dasharray="3 3"/>
+<text x="40" y="198" class="t s">USB socket</text>
+</svg><figcaption>The built-in light sits right next to the USB socket.</figcaption></figure>
+<p>We will build the code <strong>one small piece at a time</strong>. Type each piece into the big white area in Thonny, underneath the last piece. Read the explanation before moving on.</p>
+<p class="calm">There's no rush. If you make a typo, that's completely normal: even experienced programmers do it all the time.</p>
+</section>
+<section class="card"><h2 id="s1-2"><span class="secnum">1.2</span>Bring in some tools</h2>
+<p>Type these two lines:</p>
+<div class="editor"><div class="editor-bar" aria-hidden="true"><span></span><span></span><span></span><em>Thonny</em></div><pre class="hl"><code><span class="kn">from</span><span class="w"> </span><span class="nn">picozero</span><span class="w"> </span><span class="kn">import</span> <span class="n">pico_led</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">sleep</span></code></pre></div>
+<p><strong>What these lines do:</strong> code often uses ready-made tools that someone else has already written. These two lines fetch two of them, a bit like getting tools out of a toolbox before you start a job.</p>
+<ul>
+<li><code>from picozero import pico_led</code> fetches a tool from picozero called <strong>pico_led</strong>. It's the Pico's built-in light, ready to use.</li>
+<li><code>from time import sleep</code> fetches a tool called <strong>sleep</strong>. It lets us tell the Pico to wait.</li>
+</ul>
+<p>Spelling matters. <code>pico_led</code> has an underscore <code>_</code> between the two words, not a space. You'll find the underscore on the same key as the minus sign: hold <strong>Shift</strong> and press it.</p>
+<p>Press <strong>Enter</strong> twice to leave an empty line. Empty lines don't do anything; they just make your code easier to read.</p>
+</section>
+<section class="card"><h2 id="s1-3"><span class="secnum">1.3</span>Start a loop</h2>
+<p>Type:</p>
+<div class="editor"><div class="editor-bar" aria-hidden="true"><span></span><span></span><span></span><em>Thonny</em></div><pre class="hl"><code><span class="k">while</span> <span class="kc">True</span><span class="p">:</span></code></pre></div>
+<p><strong>What this line does:</strong> it starts a <strong>loop</strong>. A loop is a set of instructions that repeats, over and over.</p>
+<p><code>while True:</code> means <strong>"keep doing this forever"</strong>. Without it, the light would flash once and then stop. <code>True</code> needs a capital T. Remember the colon <code>:</code> at the end. It means "the instructions for this loop come next".</p>
+</section>
+<section class="card"><h2 id="s1-4"><span class="secnum">1.4</span>Put instructions inside the loop</h2>
+<p>When you press <strong>Enter</strong> after the colon, Thonny moves your cursor in from the left. If it doesn't, press the <strong>Tab</strong> key. You'll find it on the left of your keyboard, above Caps Lock, often with two arrows on it.</p>
+<p>Now type these four lines. Each one starts pushed in from the left:</p>
+<div class="editor"><div class="editor-bar" aria-hidden="true"><span></span><span></span><span></span><em>Thonny</em></div><pre class="hl"><code>    <span class="n">pico_led</span><span class="o">.</span><span class="n">on</span><span class="p">()</span>
+    <span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">pico_led</span><span class="o">.</span><span class="n">off</span><span class="p">()</span>
+    <span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span></code></pre></div>
+<p><strong>What these lines do:</strong></p>
+<ul>
+<li><code>pico_led.on()</code> switches the built-in light on.</li>
+<li><code>sleep(0.5)</code> tells the Pico to <strong>wait for half a second</strong>. The number is in seconds.</li>
+<li><code>pico_led.off()</code> switches the light off.</li>
+<li><code>sleep(0.5)</code> waits another half a second.</li>
+</ul>
+<p>Then the loop goes back to the top and does it all again: on, wait, off, wait, forever.</p>
+</section>
+<section class="card"><h2 id="s1-5"><span class="secnum">1.5</span>Why the indentation matters</h2>
+<p>The space at the start of each line is called <strong>indentation</strong>. It's how Python knows which lines belong inside the loop. Pushed-in lines are inside the loop and repeat. Lines that start right at the left edge are outside it.</p>
+<p>If you forget the indentation, you'll see an error. If lines are pushed in by different amounts, Python gets confused too. Every line inside the loop must be pushed in by exactly the same amount.</p>
+<p><strong>Why use the Tab key:</strong> pressing <strong>Tab</strong> once pushes the line in by exactly the right amount every time. Tapping the space bar means counting spaces, and it's easy to type three on one line and four on the next. That small difference is enough to stop your code working.</p>
+</section>
+<section class="card"><h2 id="s1-6"><span class="secnum">1.6</span>Run it</h2>
+<p>Your finished code should look like this:</p>
+<div class="editor"><div class="editor-bar" aria-hidden="true"><span></span><span></span><span></span><em>Thonny</em></div><pre class="hl"><code><span class="kn">from</span><span class="w"> </span><span class="nn">picozero</span><span class="w"> </span><span class="kn">import</span> <span class="n">pico_led</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">sleep</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">pico_led</span><span class="o">.</span><span class="n">on</span><span class="p">()</span>
+    <span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">pico_led</span><span class="o">.</span><span class="n">off</span><span class="p">()</span>
+    <span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span></code></pre></div>
+<ol class="steps"><li id="s1-6-1"><span class="ref" aria-label="Step 1.6.1"><small>1.6.</small><b>1</b></span><div>Click the green <strong>Run</strong> button at the top of Thonny.</div></li><li id="s1-6-2"><span class="ref" aria-label="Step 1.6.2"><small>1.6.</small><b>2</b></span><div>If Thonny asks where to save, choose <strong>Raspberry Pi Pico</strong>.</div></li><li id="s1-6-3"><span class="ref" aria-label="Step 1.6.3"><small>1.6.</small><b>3</b></span><div>Give the file a name, like <code>decoration.py</code>, and click <strong>OK</strong>.</div></li><li id="s1-6-4"><span class="ref" aria-label="Step 1.6.4"><small>1.6.</small><b>4</b></span><div>Watch the little light on the Pico flash on and off.</div></li></ol>
+<p class="try"><strong>Try this:</strong> click the red <strong>Stop</strong> button. Change both <code>0.5</code>s to <code>0.1</code> and click <strong>Run</strong> again. Now it twinkles fast. Try <code>2</code> for a slow glow.</p>
+<p class="cheer"><span class="star" aria-hidden="true">✦</span><strong>Well done!</strong> You've just written a program and made a computer do something in the real world. That's exactly what young people feel at Code Club, and now you know that feeling too.</p></section>
+<div class="pager"><a class="btn ghost" href="index.html">← Start here</a><a class="btn" href="step-2.html">Next: Step 2, Wire up your own light →</a></div>
+<p class="stuck">Stuck? Tell a colleague the number next to the instruction, like <strong>1.1.2</strong>, so they know exactly where you are.</p>
+</main>
+<footer>Made for the UK Code Club team <span aria-hidden="true">✦</span> Merry Christmas</footer>
+</body>
+</html>

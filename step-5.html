@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 5 of 5: Build your decoration | Festive Pico Decoration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="sitename" href="index.html"><span aria-hidden="true">✦</span> Make a Festive Decoration with a Raspberry Pi Pico</a>
+<p class="kicker">Step 5 of 5</p>
+<h1>Build your decoration</h1>
+</header>
+<nav class="progress" aria-label="Guide pages"><ol><li><a href="index.html"><b>Start</b><span>Start here</span></a></li><li><a href="step-1.html"><b>Step 1</b><span>Flash a light</span></a></li><li><a href="step-2.html"><b>Step 2</b><span>Wire an LED</span></a></li><li><a href="step-3.html"><b>Step 3</b><span>Lots of lights</span></a></li><li><a href="step-4.html"><b>Step 4</b><span>Add a tune</span></a></li><li><a href="step-5.html" class="current" aria-current="page"><b>Step 5</b><span>Build it</span></a></li><li><a href="troubleshooting.html"><b>Help</b><span>Troubleshooting</span></a></li></ol></nav>
+<main>
+<p class="intro">A breadboard is too chunky to hang on a tree. So the Pico and breadboard stay at the bottom of the tree, and long wires carry the power up to the LEDs in your decoration.</p>
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#s5-1"><span class="tocnum">5.1</span>The idea</a></li><li><a href="#s5-2"><span class="tocnum">5.2</span>Move your lights</a></li><li><a href="#s5-3"><span class="tocnum">5.3</span>Make it yours</a></li><li><a href="#s5-4"><span class="tocnum">5.4</span>If something doesn't work</a></li><li><a href="#s5-5"><span class="tocnum">5.5</span>Want more?</a></li></ol></details>
+<section class="card"><h2 id="s5-1"><span class="secnum">5.1</span>The idea</h2>
+<figure class="diagram"><svg viewBox="0 0 560 310" role="img" aria-label="Decoration on a tree wired to the Pico at the bottom" xmlns="http://www.w3.org/2000/svg">
+<polygon points="200,20 120,150 160,150 90,255 310,255 240,150 280,150" fill="#1d5a40"/>
+<rect x="185" y="255" width="30" height="30" fill="#6d4c41"/>
+<polygon points="250,95 258,115 280,115 262,128 269,150 250,137 231,150 238,128 220,115 242,115" fill="#e6e8ea" stroke="#9aa3ab" stroke-width="2"/>
+<circle cx="250" cy="122" r="5" fill="#e0303f"/><circle cx="240" cy="133" r="4" fill="#3cc46e"/><circle cx="260" cy="133" r="4" fill="#f2c230"/>
+<path d="M252 140 C258 200 330 222 392 262" stroke="#e0303f" stroke-width="3" fill="none"/>
+<path d="M248 142 C252 206 322 230 392 270" stroke="#222" stroke-width="3" fill="none"/>
+<rect x="380" y="250" width="120" height="44" rx="5" fill="#f4f1ea" stroke="#bfb8a8"/><rect x="408" y="257" width="64" height="30" rx="3" fill="#2e7d4f"/>
+<text x="440" y="240" class="t s" text-anchor="middle">Pico + breadboard</text>
+<text x="300" y="82" class="t s">Card star with LEDs</text>
+<text x="300" y="102" class="t s">poking through</text>
+<text x="335" y="205" class="t s">Long jumper wires</text>
+</svg><figcaption>The Pico and breadboard sit at the bottom of the tree. Long wires carry power up to your decoration.</figcaption></figure>
+<p>You'll need <strong>jumper wires with a female end</strong>. One end is a pin (the <strong>male</strong> end). The other end is a little socket (the <strong>female</strong> end) that an LED's leg can push into.</p>
+<figure class="diagram"><svg viewBox="0 0 640 190" role="img" aria-label="A jumper wire with a female end holding an LED" xmlns="http://www.w3.org/2000/svg">
+<line x1="20" y1="70" x2="48" y2="70" stroke="#c9c9c9" stroke-width="4"/>
+<rect x="48" y="60" width="44" height="20" rx="3" fill="#555"/>
+<path d="M92 70 C200 70 260 70 360 70" stroke="#e0303f" stroke-width="8" fill="none"/>
+<rect x="360" y="56" width="64" height="28" rx="3" fill="#222"/><rect x="414" y="63" width="10" height="14" fill="#777"/>
+<line x1="424" y1="70" x2="500" y2="70" stroke="#8c8c8c" stroke-width="4"/>
+<path d="M500 45 h50 a25 25 0 0 1 0 50 h-50 z" fill="#e0303f" stroke="#7a1520" stroke-width="2"/>
+<text x="70" y="112" class="t s" text-anchor="middle">Male end (pin)</text>
+<text x="70" y="132" class="t s" text-anchor="middle">goes in the breadboard</text>
+<text x="392" y="112" class="t s" text-anchor="middle">Female end (socket)</text>
+<text x="530" y="125" class="t s" text-anchor="middle">LED leg pushes</text>
+<text x="530" y="145" class="t s" text-anchor="middle">into the socket</text>
+</svg><figcaption>A jumper wire with a female end: the LED leg pushes into the socket.</figcaption></figure>
+</section>
+<section class="card"><h2 id="s5-2"><span class="secnum">5.2</span>Move your lights</h2>
+<p>Do this for one LED at a time, so you don't mix them up:</p>
+<ol class="steps"><li id="s5-2-1"><span class="ref" aria-label="Step 5.2.1"><small>5.2.</small><b>1</b></span><div><strong>Unplug the Pico from your laptop.</strong></div></li><li id="s5-2-2"><span class="ref" aria-label="Step 5.2.2"><small>5.2.</small><b>2</b></span><div>Look at where the LED sits on the breadboard. Remember which row its <strong>long leg</strong> is in, and which row its <strong>short leg</strong> is in.</div></li><li id="s5-2-3"><span class="ref" aria-label="Step 5.2.3"><small>5.2.</small><b>3</b></span><div>Pull the LED out of the breadboard.</div></li><li id="s5-2-4"><span class="ref" aria-label="Step 5.2.4"><small>5.2.</small><b>4</b></span><div>Take a jumper wire. Push its <strong>male</strong> end into the row where the long leg was.</div></li><li id="s5-2-5"><span class="ref" aria-label="Step 5.2.5"><small>5.2.</small><b>5</b></span><div>Take a second jumper wire. Push its <strong>male</strong> end into the row where the short leg was.</div></li><li id="s5-2-6"><span class="ref" aria-label="Step 5.2.6"><small>5.2.</small><b>6</b></span><div>Push the LED's <strong>long leg</strong> into the <strong>female</strong> end of the first wire, and its <strong>short leg</strong> into the female end of the second wire.</div></li><li id="s5-2-7"><span class="ref" aria-label="Step 5.2.7"><small>5.2.</small><b>7</b></span><div>Make sure the two legs don't touch each other. Bend them apart gently if needed.</div></li><li id="s5-2-8"><span class="ref" aria-label="Step 5.2.8"><small>5.2.</small><b>8</b></span><div>Push the LED through a small hole in your decoration, so the light shows on the front and the wires hang down behind.</div></li></ol>
+<p>The resistors and everything else stay on the breadboard, exactly where they were. Nothing changes in your code: the LED is still connected to the same pins, just with longer wires.</p>
+<p>You can move the buzzer board the same way: run one wire from its <strong>S</strong> row and one from its <strong>−</strong> row, and push their female ends onto the board's <strong>S</strong> and <strong>−</strong> pins. Or just leave it on the breadboard at the bottom of the tree.</p>
+<p class="try"><strong>Tip:</strong> put a small piece of sticky tape round each leg and wire joint, so they don't slip apart when you hang your decoration.</p>
+<p class="calm">If a light stops working, don't panic. It's almost always a leg that's slipped out of its socket. Push it back in and you're sorted.</p>
+</section>
+<section class="card"><h2 id="s5-3"><span class="secnum">5.3</span>Make it yours</h2>
+<p>Now decorate! Put your LEDs through holes in a card star, a bauble, a snowman or a reindeer. Use the lights, the tune, or both. There is no right answer, and it doesn't need to be finished to show it off.</p>
+</section>
+<section class="card"><h2 id="s5-4"><span class="secnum">5.4</span>If something doesn't work</h2>
+<ol class="steps"><li id="s5-4-1"><span class="ref" aria-label="Step 5.4.1"><small>5.4.</small><b>1</b></span><div>Press <strong>Stop</strong>, unplug the Pico, and check each wire is in the right row.</div></li><li id="s5-4-2"><span class="ref" aria-label="Step 5.4.2"><small>5.4.</small><b>2</b></span><div>Turn the LED round.</div></li><li id="s5-4-3"><span class="ref" aria-label="Step 5.4.3"><small>5.4.</small><b>3</b></span><div>Look at the <strong>Shell</strong> at the bottom of Thonny. Any red text tells you which line has a problem. Check your spelling, capital letters, brackets and colons, and that the lines inside your loop or function are indented with <strong>Tab</strong>.</div></li><li id="s5-4-4"><span class="ref" aria-label="Step 5.4.4"><small>5.4.</small><b>4</b></span><div>Check the <a href="troubleshooting.html">Troubleshooting page</a> for setup and connection problems.</div></li><li id="s5-4-5"><span class="ref" aria-label="Step 5.4.5"><small>5.4.</small><b>5</b></span><div>Ask a colleague, or ask an AI to explain the error message!</div></li></ol>
+</section>
+<section class="card"><h2 id="s5-5"><span class="secnum">5.5</span>Want more?</h2>
+<p>The Raspberry Pi Foundation's <strong>Introduction to Raspberry Pi Pico</strong> projects, like the LED firefly and the party popper, are the ones young people use in Code Clubs. They use picozero too, so they'll look familiar, and they go further.</p>
+<p class="cheer"><span class="star" aria-hidden="true">✦</span><strong>Merry Christmas!</strong> You've coded, wired and built something real. Next time you're at a Code Club and someone's stuck on their Pico, you'll know just where to start.</p></section>
+<div class="pager"><a class="btn ghost" href="step-4.html">← Step 4</a><a class="btn ghost" href="troubleshooting.html">Having trouble? Troubleshooting your Pico →</a></div>
+<p class="stuck">Stuck? Tell a colleague the number next to the instruction, like <strong>5.1.2</strong>, so they know exactly where you are.</p>
+</main>
+<footer>Made for the UK Code Club team <span aria-hidden="true">✦</span> Merry Christmas</footer>
+</body>
+</html>

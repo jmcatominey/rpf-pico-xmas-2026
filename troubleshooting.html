@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help: Troubleshooting your Pico | Festive Pico Decoration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="sitename" href="index.html"><span aria-hidden="true">✦</span> Make a Festive Decoration with a Raspberry Pi Pico</a>
+<p class="kicker">Help</p>
+<h1>Troubleshooting your Pico</h1>
+</header>
+<nav class="progress" aria-label="Guide pages"><ol><li><a href="index.html"><b>Start</b><span>Start here</span></a></li><li><a href="step-1.html"><b>Step 1</b><span>Flash a light</span></a></li><li><a href="step-2.html"><b>Step 2</b><span>Wire an LED</span></a></li><li><a href="step-3.html"><b>Step 3</b><span>Lots of lights</span></a></li><li><a href="step-4.html"><b>Step 4</b><span>Add a tune</span></a></li><li><a href="step-5.html"><b>Step 5</b><span>Build it</span></a></li><li><a href="troubleshooting.html" class="current" aria-current="page"><b>Help</b><span>Troubleshooting</span></a></li></ol></nav>
+<main>
+<p class="intro">Getting a Pico talking to a laptop is the bit that trips most people up, so you're in good company. Work down this page in order. Most problems are fixed by sections T.2 to T.5.</p>
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#sT-1"><span class="tocnum">T.1</span>Know which Pico you've got</a></li><li><a href="#sT-2"><span class="tocnum">T.2</span>Check the cable first</a></li><li><a href="#sT-3"><span class="tocnum">T.3</span>Thonny can't find the Pico</a></li><li><a href="#sT-4"><span class="tocnum">T.4</span>Put the Pico into BOOTSEL mode</a></li><li><a href="#sT-5"><span class="tocnum">T.5</span>Install MicroPython using Thonny</a></li><li><a href="#sT-6"><span class="tocnum">T.6</span>Install MicroPython by drag and drop</a></li><li><a href="#sT-7"><span class="tocnum">T.7</span>"No module named picozero"</a></li><li><a href="#sT-8"><span class="tocnum">T.8</span>The code saved in the wrong place</a></li><li><a href="#sT-9"><span class="tocnum">T.9</span>The light or buzzer does nothing</a></li><li><a href="#sT-10"><span class="tocnum">T.10</span>Start completely fresh</a></li><li><a href="#sT-11"><span class="tocnum">T.11</span>Still stuck?</a></li></ol></details>
+<section class="card"><h2 id="sT-1"><span class="secnum">T.1</span>Know which Pico you've got</h2>
+<p>There are a few kinds of Pico, and <strong>each one needs its own version of MicroPython</strong>. Installing the wrong version is a common cause of problems, so check this first.</p>
+<p>The name is printed on the board. The <strong>W</strong> models also have a small silver metal box on them: that's the wireless chip. An <strong>H</strong> on the end just means the pins (headers) came already attached. It doesn't change anything else.</p>
+<table>
+<thead>
+<tr>
+<th>Printed on your board</th>
+<th>Choose this MicroPython</th>
+<th>Drive name in BOOTSEL mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pico or Pico H</td>
+<td>Pico</td>
+<td>RPI-RP2</td>
+</tr>
+<tr>
+<td>Pico W or Pico WH</td>
+<td>Pico W</td>
+<td>RPI-RP2</td>
+</tr>
+<tr>
+<td>Pico 2</td>
+<td>Pico 2</td>
+<td>RP2350</td>
+</tr>
+<tr>
+<td>Pico 2 W</td>
+<td>Pico 2 W</td>
+<td>RP2350</td>
+</tr>
+</tbody>
+</table>
+<p class="note">Keep this table handy: sections <strong>T.4</strong>, <strong>T.5</strong>, <strong>T.6</strong> and <strong>T.10</strong> all refer back to it.</p>
+</section>
+<section class="card"><h2 id="sT-2"><span class="secnum">T.2</span>Check the cable first</h2>
+<p>This is the most common problem of all. Some micro USB cables can only <strong>charge</strong> things: they carry power, but not data. The Pico's light may come on, but the laptop can't talk to it.</p>
+<ol class="steps"><li id="sT-2-1"><span class="ref" aria-label="Step T.2.1"><small>T.2.</small><b>1</b></span><div>Use a cable that you know has worked with a Pico before, or one that came with a phone or headset and has transferred files.</div></li><li id="sT-2-2"><span class="ref" aria-label="Step T.2.2"><small>T.2.</small><b>2</b></span><div>Plug straight into the laptop, not into a USB hub or a keyboard.</div></li><li id="sT-2-3"><span class="ref" aria-label="Step T.2.3"><small>T.2.</small><b>3</b></span><div>If one USB port doesn't work, try another.</div></li></ol>
+<p class="calm">If a cable doesn't work, set it aside and label it "charge only". It'll save the next person the same headache.</p>
+</section>
+<section class="card"><h2 id="sT-3"><span class="secnum">T.3</span>Thonny can't find the Pico</h2>
+<p>If the Shell at the bottom of Thonny shows red text like <strong>"Couldn't find the device"</strong> or <strong>"Device is busy"</strong>, try these in order. Test after each one.</p>
+<ol class="steps"><li id="sT-3-1"><span class="ref" aria-label="Step T.3.1"><small>T.3.</small><b>1</b></span><div>Click the red <strong>Stop</strong> button at the top of Thonny. This often wakes the connection up.</div></li><li id="sT-3-2"><span class="ref" aria-label="Step T.3.2"><small>T.3.</small><b>2</b></span><div>Look at the <strong>bottom right-hand corner</strong> of Thonny. Click it and make sure <strong>MicroPython (Raspberry Pi Pico)</strong> is chosen.</div></li><li id="sT-3-3"><span class="ref" aria-label="Step T.3.3"><small>T.3.</small><b>3</b></span><div>Unplug the Pico, wait five seconds, and plug it back in. Then click <strong>Stop</strong> again.</div></li><li id="sT-3-4"><span class="ref" aria-label="Step T.3.4"><small>T.3.</small><b>4</b></span><div>Close any other programs that might be talking to the Pico, including a second Thonny window.</div></li><li id="sT-3-5"><span class="ref" aria-label="Step T.3.5"><small>T.3.</small><b>5</b></span><div>Close Thonny completely, plug the Pico in, then open Thonny again.</div></li><li id="sT-3-6"><span class="ref" aria-label="Step T.3.6"><small>T.3.</small><b>6</b></span><div>Still nothing? The Pico may not have MicroPython on it, or it may have the wrong version for your board. Go to <strong>T.5</strong> and install it.</div></li></ol>
+</section>
+<section class="card"><h2 id="sT-4"><span class="secnum">T.4</span>Put the Pico into BOOTSEL mode</h2>
+<p><strong>BOOTSEL mode</strong> is a special mode for installing new software onto the Pico. People often call this <strong>flashing</strong> the Pico. In BOOTSEL mode, the Pico shows up on your laptop like a USB memory stick.</p>
+<figure class="diagram"><svg viewBox="0 0 560 210" role="img" aria-label="Raspberry Pi Pico showing the BOOTSEL button" xmlns="http://www.w3.org/2000/svg">
+<rect x="150" y="70" width="320" height="90" rx="8" fill="#2e7d4f" stroke="#1d5a40" stroke-width="2"/>
+<rect x="118" y="98" width="42" height="34" rx="4" fill="#bfc5ca" stroke="#6f7a84" stroke-width="2"/>
+<circle cx="170" cy="80" r="3.5" fill="#d9c27a"/><circle cx="170" cy="150" r="3.5" fill="#d9c27a"/><circle cx="185" cy="80" r="3.5" fill="#d9c27a"/><circle cx="185" cy="150" r="3.5" fill="#d9c27a"/><circle cx="200" cy="80" r="3.5" fill="#d9c27a"/><circle cx="200" cy="150" r="3.5" fill="#d9c27a"/><circle cx="215" cy="80" r="3.5" fill="#d9c27a"/><circle cx="215" cy="150" r="3.5" fill="#d9c27a"/><circle cx="230" cy="80" r="3.5" fill="#d9c27a"/><circle cx="230" cy="150" r="3.5" fill="#d9c27a"/><circle cx="245" cy="80" r="3.5" fill="#d9c27a"/><circle cx="245" cy="150" r="3.5" fill="#d9c27a"/><circle cx="260" cy="80" r="3.5" fill="#d9c27a"/><circle cx="260" cy="150" r="3.5" fill="#d9c27a"/><circle cx="275" cy="80" r="3.5" fill="#d9c27a"/><circle cx="275" cy="150" r="3.5" fill="#d9c27a"/><circle cx="290" cy="80" r="3.5" fill="#d9c27a"/><circle cx="290" cy="150" r="3.5" fill="#d9c27a"/><circle cx="305" cy="80" r="3.5" fill="#d9c27a"/><circle cx="305" cy="150" r="3.5" fill="#d9c27a"/><circle cx="320" cy="80" r="3.5" fill="#d9c27a"/><circle cx="320" cy="150" r="3.5" fill="#d9c27a"/><circle cx="335" cy="80" r="3.5" fill="#d9c27a"/><circle cx="335" cy="150" r="3.5" fill="#d9c27a"/><circle cx="350" cy="80" r="3.5" fill="#d9c27a"/><circle cx="350" cy="150" r="3.5" fill="#d9c27a"/><circle cx="365" cy="80" r="3.5" fill="#d9c27a"/><circle cx="365" cy="150" r="3.5" fill="#d9c27a"/><circle cx="380" cy="80" r="3.5" fill="#d9c27a"/><circle cx="380" cy="150" r="3.5" fill="#d9c27a"/><circle cx="395" cy="80" r="3.5" fill="#d9c27a"/><circle cx="395" cy="150" r="3.5" fill="#d9c27a"/><circle cx="410" cy="80" r="3.5" fill="#d9c27a"/><circle cx="410" cy="150" r="3.5" fill="#d9c27a"/><circle cx="425" cy="80" r="3.5" fill="#d9c27a"/><circle cx="425" cy="150" r="3.5" fill="#d9c27a"/><circle cx="440" cy="80" r="3.5" fill="#d9c27a"/><circle cx="440" cy="150" r="3.5" fill="#d9c27a"/><circle cx="455" cy="80" r="3.5" fill="#d9c27a"/><circle cx="455" cy="150" r="3.5" fill="#d9c27a"/>
+<rect x="320" y="102" width="46" height="28" rx="2" fill="#1b1b1b"/><text x="343" y="121" class="t xs w" text-anchor="middle">chip</text>
+<rect x="208" y="122" width="22" height="16" rx="3" fill="#f4f4f4" stroke="#999"/><circle cx="219" cy="130" r="4.5" fill="#ddd" stroke="#aaa"/>
+<circle cx="219" cy="130" r="18" fill="none" stroke="#b3202f" stroke-width="2.5"/>
+<line x1="228" y1="146" x2="262" y2="190" stroke="#b3202f" stroke-width="1.5"/>
+<text x="268" y="196" class="t b" fill="#b3202f">BOOTSEL button</text>
+<line x1="80" y1="40" x2="122" y2="98" stroke="#6f7a84" stroke-dasharray="3 3"/>
+<text x="40" y="32" class="t s">USB socket</text>
+</svg><figcaption>The BOOTSEL button is the small white button near the USB socket.</figcaption></figure>
+<ol class="steps"><li id="sT-4-1"><span class="ref" aria-label="Step T.4.1"><small>T.4.</small><b>1</b></span><div><strong>Unplug</strong> the Pico from the laptop.</div></li><li id="sT-4-2"><span class="ref" aria-label="Step T.4.2"><small>T.4.</small><b>2</b></span><div>Find the small white <strong>BOOTSEL</strong> button on the Pico, near the USB socket.</div></li><li id="sT-4-3"><span class="ref" aria-label="Step T.4.3"><small>T.4.</small><b>3</b></span><div><strong>Press and hold</strong> the BOOTSEL button.</div></li><li id="sT-4-4"><span class="ref" aria-label="Step T.4.4"><small>T.4.</small><b>4</b></span><div>While still holding it, plug the USB cable into the laptop.</div></li><li id="sT-4-5"><span class="ref" aria-label="Step T.4.5"><small>T.4.</small><b>5</b></span><div>Wait until a new drive appears on your laptop, then let go. It's called <strong>RPI-RP2</strong> or <strong>RP2350</strong>, depending on your board (see the table in <strong>T.1</strong>).</div></li></ol>
+<p class="note"><strong>No drive appeared?</strong> Go back to <strong>T.2</strong> and try a different cable. Also make sure you're holding the button <strong>before</strong> you plug the cable in, not after.</p>
+</section>
+<section class="card"><h2 id="sT-5"><span class="secnum">T.5</span>Install MicroPython using Thonny</h2>
+<p>MicroPython is the software that lets the Pico understand Python. Installing it is called <strong>flashing</strong> the Pico. A brand new Pico doesn't have it, and some troubleshooting steps remove it. There are two ways to install it. This way is the easiest. If it doesn't work, try <strong>T.6</strong>.</p>
+<ol class="steps"><li id="sT-5-1"><span class="ref" aria-label="Step T.5.1"><small>T.5.</small><b>1</b></span><div>Put the Pico into <strong>BOOTSEL mode</strong> (see <strong>T.4</strong>).</div></li><li id="sT-5-2"><span class="ref" aria-label="Step T.5.2"><small>T.5.</small><b>2</b></span><div>In Thonny, click the text in the <strong>bottom right-hand corner</strong>, then click <strong>Configure interpreter…</strong></div></li><li id="sT-5-3"><span class="ref" aria-label="Step T.5.3"><small>T.5.</small><b>3</b></span><div>In the window that opens, click the link <strong>Install or update MicroPython</strong> near the bottom right.</div></li><li id="sT-5-4"><span class="ref" aria-label="Step T.5.4"><small>T.5.</small><b>4</b></span><div>Under <strong>Target volume</strong>, choose the Pico's drive (<strong>RPI-RP2</strong> or <strong>RP2350</strong>).</div></li><li id="sT-5-5"><span class="ref" aria-label="Step T.5.5"><small>T.5.</small><b>5</b></span><div>Under <strong>MicroPython variant</strong>, choose the one that matches your board, using the table in <strong>T.1</strong>. For example, a Pico WH needs the <strong>Pico W / Pico WH</strong> option.</div></li><li id="sT-5-6"><span class="ref" aria-label="Step T.5.6"><small>T.5.</small><b>6</b></span><div>Click <strong>Install</strong> and wait for it to finish. Then click <strong>Close</strong>, and <strong>OK</strong>.</div></li><li id="sT-5-7"><span class="ref" aria-label="Step T.5.7"><small>T.5.</small><b>7</b></span><div>You should now see <code>&gt;&gt;&gt;</code> in the Shell. The Pico is ready.</div></li></ol>
+</section>
+<section class="card"><h2 id="sT-6"><span class="secnum">T.6</span>Install MicroPython by drag and drop</h2>
+<p>This is the official Raspberry Pi way. It does the same job as <strong>T.5</strong>, without Thonny.</p>
+<ol class="steps"><li id="sT-6-1"><span class="ref" aria-label="Step T.6.1"><small>T.6.</small><b>1</b></span><div>On the laptop, go to the <a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html" target="_blank" rel="noopener">Raspberry Pi MicroPython page</a>.</div></li><li id="sT-6-2"><span class="ref" aria-label="Step T.6.2"><small>T.6.</small><b>2</b></span><div>Download the MicroPython file that matches your board, using the table in <strong>T.1</strong>. It ends in <strong>.uf2</strong>. Take care here: each Pico model has its own file, and they look very similar.</div></li><li id="sT-6-3"><span class="ref" aria-label="Step T.6.3"><small>T.6.</small><b>3</b></span><div>Put the Pico into <strong>BOOTSEL mode</strong> (see <strong>T.4</strong>).</div></li><li id="sT-6-4"><span class="ref" aria-label="Step T.6.4"><small>T.6.</small><b>4</b></span><div>Drag the <strong>.uf2</strong> file onto the Pico's drive (<strong>RPI-RP2</strong> or <strong>RP2350</strong>).</div></li><li id="sT-6-5"><span class="ref" aria-label="Step T.6.5"><small>T.6.</small><b>5</b></span><div>Wait a few seconds. The drive will disappear on its own. That's normal: it means the Pico has restarted with MicroPython.</div></li><li id="sT-6-6"><span class="ref" aria-label="Step T.6.6"><small>T.6.</small><b>6</b></span><div>Open Thonny and choose <strong>MicroPython (Raspberry Pi Pico)</strong> in the bottom right-hand corner.</div></li></ol>
+<p class="cheer"><span class="star" aria-hidden="true">✦</span><strong>You've just flashed a Pico!</strong> That's a skill many volunteers find daunting, and now you can help them with it.</p>
+<p class="note"><strong>After installing MicroPython, install picozero again.</strong> Flashing can wipe what was on the Pico. Follow section <strong>0.6</strong> on the <a href="index.html#s0-6">Start here page</a>.</p>
+</section>
+<section class="card"><h2 id="sT-7"><span class="secnum">T.7</span>"No module named picozero"</h2>
+<p>If you see red text saying <strong>ImportError: no module named 'picozero'</strong>, it means picozero isn't on this Pico yet.</p>
+<ol class="steps"><li id="sT-7-1"><span class="ref" aria-label="Step T.7.1"><small>T.7.</small><b>1</b></span><div>Click <strong>Stop</strong>.</div></li><li id="sT-7-2"><span class="ref" aria-label="Step T.7.2"><small>T.7.</small><b>2</b></span><div>Follow section <strong>0.6</strong> on the <a href="index.html#s0-6">Start here page</a> to install picozero.</div></li><li id="sT-7-3"><span class="ref" aria-label="Step T.7.3"><small>T.7.</small><b>3</b></span><div>Click <strong>Run</strong> again.</div></li></ol>
+<p>Remember, picozero has to be installed on <strong>each</strong> Pico, and again after it's been flashed.</p>
+</section>
+<section class="card"><h2 id="sT-8"><span class="secnum">T.8</span>The code saved in the wrong place</h2>
+<p>When you first save, Thonny asks <strong>"Where to save to?"</strong> with two choices: <strong>This computer</strong> or <strong>Raspberry Pi Pico</strong>.</p>
+<ol class="steps"><li id="sT-8-1"><span class="ref" aria-label="Step T.8.1"><small>T.8.</small><b>1</b></span><div>Choose <strong>Raspberry Pi Pico</strong> if you want the code to live on the Pico.</div></li><li id="sT-8-2"><span class="ref" aria-label="Step T.8.2"><small>T.8.</small><b>2</b></span><div>If you saved to the laptop by mistake, that's fine: the code still runs when you click <strong>Run</strong> while the Pico is connected.</div></li><li id="sT-8-3"><span class="ref" aria-label="Step T.8.3"><small>T.8.</small><b>3</b></span><div>To move it, click <strong>File</strong>, then <strong>Save as…</strong>, and choose <strong>Raspberry Pi Pico</strong>.</div></li></ol>
+<p class="try"><strong>Good to know:</strong> a file saved on the Pico called <strong>main.py</strong> runs by itself whenever the Pico is plugged in, even without a laptop. That's handy for a finished decoration: you can power it from a USB plug. If it gets in the way while you're working, just click <strong>Stop</strong>.</p>
+</section>
+<section class="card"><h2 id="sT-9"><span class="secnum">T.9</span>The light or buzzer does nothing</h2>
+<p>If the code runs with no red text but nothing happens:</p>
+<ol class="steps"><li id="sT-9-1"><span class="ref" aria-label="Step T.9.1"><small>T.9.</small><b>1</b></span><div>Unplug the Pico and check every wire is in the right row (see the golden rule in section <strong>2.2</strong>).</div></li><li id="sT-9-2"><span class="ref" aria-label="Step T.9.2"><small>T.9.</small><b>2</b></span><div>Turn the LED round. The long leg goes towards the Pico pin.</div></li><li id="sT-9-3"><span class="ref" aria-label="Step T.9.3"><small>T.9.</small><b>3</b></span><div>Check the number in your code matches the pin you used. For example, <code>LED(15)</code> needs the wire in the <strong>GP15</strong> row.</div></li><li id="sT-9-4"><span class="ref" aria-label="Step T.9.4"><small>T.9.</small><b>4</b></span><div>For the buzzer, check it's a <strong>passive</strong> buzzer, and that the S and − pins are in different rows.</div></li></ol>
+</section>
+<section class="card"><h2 id="sT-10"><span class="secnum">T.10</span>Start completely fresh</h2>
+<p>If nothing else has worked, you can wipe the Pico completely and start again. This is sometimes called a <strong>factory reset</strong>, or <strong>nuking</strong> the Pico.</p>
+<p class="note">This deletes <strong>everything</strong> on the Pico, including any code saved on it. Copy anything you want to keep onto the laptop first.</p>
+<ol class="steps"><li id="sT-10-1"><span class="ref" aria-label="Step T.10.1"><small>T.10.</small><b>1</b></span><div>Go to the Raspberry Pi <a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#resetting-flash-memory" target="_blank" rel="noopener">resetting flash memory</a> page and download the file called <strong>flash_nuke.uf2</strong>.</div></li><li id="sT-10-2"><span class="ref" aria-label="Step T.10.2"><small>T.10.</small><b>2</b></span><div>Put the Pico into <strong>BOOTSEL mode</strong> (see <strong>T.4</strong>).</div></li><li id="sT-10-3"><span class="ref" aria-label="Step T.10.3"><small>T.10.</small><b>3</b></span><div>Drag <strong>flash_nuke.uf2</strong> onto the Pico's drive (<strong>RPI-RP2</strong> or <strong>RP2350</strong>).</div></li><li id="sT-10-4"><span class="ref" aria-label="Step T.10.4"><small>T.10.</small><b>4</b></span><div>Wait. The drive disappears, then comes back a few seconds later. That means the Pico is wiped.</div></li><li id="sT-10-5"><span class="ref" aria-label="Step T.10.5"><small>T.10.</small><b>5</b></span><div>Install MicroPython again (see <strong>T.5</strong> or <strong>T.6</strong>).</div></li><li id="sT-10-6"><span class="ref" aria-label="Step T.10.6"><small>T.10.</small><b>6</b></span><div>Install picozero again (see section <strong>0.6</strong> on the <a href="index.html#s0-6">Start here page</a>).</div></li></ol>
+</section>
+<section class="card"><h2 id="sT-11"><span class="secnum">T.11</span>Still stuck?</h2>
+<ul>
+<li>Ask a colleague, and tell them the section number you got to.</li>
+<li>Try a different Pico and cable. If the second one works, the first one may be faulty.</li>
+<li>The <a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html" target="_blank" rel="noopener">Raspberry Pi MicroPython page</a> and the <a href="https://picozero.readthedocs.io/" target="_blank" rel="noopener">picozero help pages</a> have more detail.</li>
+</ul></section>
+<div class="pager"><a class="btn ghost" href="step-5.html">← Step 5</a><span></span></div>
+<p class="stuck">Stuck? Tell a colleague the number next to the instruction, like <strong>T.1.2</strong>, so they know exactly where you are.</p>
+</main>
+<footer>Made for the UK Code Club team <span aria-hidden="true">✦</span> Merry Christmas</footer>
+</body>
+</html>

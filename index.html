@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting ready: Start here | Festive Pico Decoration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lora:wght@600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="sitename" href="index.html"><span aria-hidden="true">✦</span> Make a Festive Decoration with a Raspberry Pi Pico</a>
+<p class="kicker">Getting ready</p>
+<h1>Start here</h1>
+</header>
+<nav class="progress" aria-label="Guide pages"><ol><li><a href="index.html" class="current" aria-current="page"><b>Start</b><span>Start here</span></a></li><li><a href="step-1.html"><b>Step 1</b><span>Flash a light</span></a></li><li><a href="step-2.html"><b>Step 2</b><span>Wire an LED</span></a></li><li><a href="step-3.html"><b>Step 3</b><span>Lots of lights</span></a></li><li><a href="step-4.html"><b>Step 4</b><span>Add a tune</span></a></li><li><a href="step-5.html"><b>Step 5</b><span>Build it</span></a></li><li><a href="troubleshooting.html"><b>Help</b><span>Troubleshooting</span></a></li></ol></nav>
+<main>
+<p class="intro">Everyone starts somewhere, and nobody expects you to be an expert. Take it at your own pace, ask for help whenever you like, and enjoy it. If you can follow a recipe, you can do this.</p>
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#s0-1"><span class="tocnum">0.1</span>What you are making</a></li><li><a href="#s0-2"><span class="tocnum">0.2</span>What you need</a></li><li><a href="#s0-3"><span class="tocnum">0.3</span>A few words you will see</a></li><li><a href="#s0-4"><span class="tocnum">0.4</span>Get set up in Thonny</a></li><li><a href="#s0-5"><span class="tocnum">0.5</span>What is picozero?</a></li><li><a href="#s0-6"><span class="tocnum">0.6</span>Install picozero</a></li></ol></details>
+<section class="card"><h2 id="s0-1"><span class="secnum">0.1</span>What you are making</h2>
+<p>You'll make a Christmas tree decoration of your own design that lights up, and maybe plays a tune.</p>
+<p>There are five steps, each on its own page. Each step adds a little more. You can stop at any step: whatever you have made at that point is your decoration.</p>
+<p class="try"><strong>Stuck?</strong> Every section and instruction has a number, like <strong>2.4.3</strong>. Tell a colleague the number and they'll know exactly where you are.</p>
+</section>
+<section class="card"><h2 id="s0-2"><span class="secnum">0.2</span>What you need</h2>
+<ul>
+<li>A Raspberry Pi Pico (the small green board) and a USB cable</li>
+<li>A laptop with <strong>Thonny</strong> installed. Thonny is the free program we use to write code and send it to the Pico.</li>
+<li>A breadboard (a plastic board full of little holes)</li>
+<li>Some LEDs (small coloured lights with two legs)</li>
+<li>Some resistors (tiny components with coloured stripes)</li>
+<li>Jumper wires, including some with a socket on one end</li>
+<li>A <strong>passive</strong> buzzer module, such as the KY-006 (for Step 4)</li>
+<li>Card, pens, glue, tinsel: anything you like to make your decoration look festive</li>
+</ul>
+</section>
+<section class="card"><h2 id="s0-3"><span class="secnum">0.3</span>A few words you will see</h2>
+<ul>
+<li><strong>Code:</strong> instructions written for the computer to follow, one line at a time, from top to bottom.</li>
+<li><strong>MicroPython:</strong> the language we write the code in. It is a small version of Python made for boards like the Pico.</li>
+<li><strong>Pin:</strong> one of the little metal connection points along the edges of the Pico. Each has a name, like GP15. We connect wires to pins.</li>
+<li><strong>GND (ground):</strong> a special pin that completes the circuit. Electricity needs a loop: out of one pin, through your light, and back into GND.</li>
+</ul>
+</section>
+<section class="card"><h2 id="s0-4"><span class="secnum">0.4</span>Get set up in Thonny</h2>
+<p>You only need to do this once.</p>
+<ol class="steps"><li id="s0-4-1"><span class="ref" aria-label="Step 0.4.1"><small>0.4.</small><b>1</b></span><div>Plug the small end of the USB cable into the Pico. Plug the big end into your laptop.</div></li><li id="s0-4-2"><span class="ref" aria-label="Step 0.4.2"><small>0.4.</small><b>2</b></span><div>Open <strong>Thonny</strong>.</div></li><li id="s0-4-3"><span class="ref" aria-label="Step 0.4.3"><small>0.4.</small><b>3</b></span><div>Look at the <strong>bottom right-hand corner</strong> of the Thonny window. You will see some small text. Click it.</div></li><li id="s0-4-4"><span class="ref" aria-label="Step 0.4.4"><small>0.4.</small><b>4</b></span><div>A list appears. Choose <strong>MicroPython (Raspberry Pi Pico)</strong>.</div></li><li id="s0-4-5"><span class="ref" aria-label="Step 0.4.5"><small>0.4.</small><b>5</b></span><div>If Thonny asks to install MicroPython, click <strong>Install</strong> and wait for it to finish.</div></li><li id="s0-4-6"><span class="ref" aria-label="Step 0.4.6"><small>0.4.</small><b>6</b></span><div>The bottom half of the window is called the <strong>Shell</strong>. If you see <code>&gt;&gt;&gt;</code> there, the Pico is connected and ready.</div></li></ol>
+<figure class="diagram"><svg viewBox="0 0 560 120" role="img" aria-label="Thonny toolbar buttons" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="22" width="540" height="60" rx="8" fill="#f2f2f2" stroke="#ccc"/><rect x="42" y="36" width="24" height="30" rx="2" fill="#fff" stroke="#888"/><circle cx="64" cy="64" r="8" fill="#3aa757"/><text x="64" y="68" fill="#fff" font-size="13" text-anchor="middle">+</text><text x="54" y="100" class="t s" text-anchor="middle">New</text><rect x="125" y="38" width="30" height="28" rx="3" fill="#3f6fb5"/><rect x="132" y="38" width="16" height="10" fill="#dfe8f5"/><text x="140" y="100" class="t s" text-anchor="middle">Save</text><circle cx="250" cy="52" r="18" fill="#3aa757"/><polygon points="244,42 244,62 260,52" fill="#fff"/><text x="250" y="100" class="t s" text-anchor="middle">Run</text><circle cx="360" cy="52" r="18" fill="#d93636"/><rect x="352" y="44" width="16" height="16" fill="#fff"/><text x="360" y="100" class="t s" text-anchor="middle">Stop</text><text x="420" y="57" class="t xs">(simplified)</text></svg><figcaption>The buttons along the top of Thonny that you will use.</figcaption></figure>
+<ul>
+<li>The <strong>white page with a green plus</strong> is <strong>New</strong>. It starts a new, empty file.</li>
+<li>The <strong>floppy disk</strong> is <strong>Save</strong>.</li>
+<li>The <strong>green circle with a white triangle</strong> is <strong>Run</strong>. It sends your code to the Pico and starts it.</li>
+<li>The <strong>red circle with a white square</strong> is <strong>Stop</strong>. It stops your code. Press it before changing anything.</li>
+</ul>
+<p>The big white area at the top of Thonny is where you type your code.</p>
+<p class="try"><strong>Pico not connecting?</strong> Don't worry, it happens to everyone. The <a href="troubleshooting.html">Troubleshooting page</a> walks you through the most common fixes, including how to reinstall MicroPython.</p>
+</section>
+<section class="card"><h2 id="s0-5"><span class="secnum">0.5</span>What is picozero?</h2>
+<p><strong>picozero</strong> is a set of ready-made code that makes the Pico much easier to program. It was made by the Raspberry Pi Foundation especially for beginners.</p>
+<p>Without picozero, even switching on a light needs quite technical code. With picozero, you can write simple, readable lines like <code>pico_led.on()</code>. It's a bit like the difference between building a light switch from scratch and just flicking one that's already on the wall.</p>
+<p>We use it because the Raspberry Pi Foundation's own Pico projects use it. These are the projects young people work through in Code Clubs. Using picozero here means the code in this guide will look the same as what you see at a club.</p>
+<p><strong>Want to know more?</strong> The official <a href="https://picozero.readthedocs.io/" target="_blank" rel="noopener">picozero help pages</a> explain every part of picozero, with lots of short examples (they call them "recipes") for LEDs, buttons, buzzers and more.</p>
+</section>
+<section class="card"><h2 id="s0-6"><span class="secnum">0.6</span>Install picozero</h2>
+<p>picozero needs to be copied onto each Pico once, before you use it. With the Pico plugged in and Thonny open:</p>
+<ol class="steps"><li id="s0-6-1"><span class="ref" aria-label="Step 0.6.1"><small>0.6.</small><b>1</b></span><div>Click <strong>Tools</strong> in the menu bar at the very top of Thonny.</div></li><li id="s0-6-2"><span class="ref" aria-label="Step 0.6.2"><small>0.6.</small><b>2</b></span><div>Click <strong>Manage packages…</strong></div></li><li id="s0-6-3"><span class="ref" aria-label="Step 0.6.3"><small>0.6.</small><b>3</b></span><div>In the search box, type <code>picozero</code> and click <strong>Search on PyPI</strong>.</div></li><li id="s0-6-4"><span class="ref" aria-label="Step 0.6.4"><small>0.6.</small><b>4</b></span><div>Click <strong>picozero</strong> in the results.</div></li><li id="s0-6-5"><span class="ref" aria-label="Step 0.6.5"><small>0.6.</small><b>5</b></span><div>Click the <strong>Install</strong> button and wait until it finishes.</div></li><li id="s0-6-6"><span class="ref" aria-label="Step 0.6.6"><small>0.6.</small><b>6</b></span><div>Click <strong>Close</strong>.</div></li></ol>
+<p class="cheer"><span class="star" aria-hidden="true">✦</span><strong>You're all set!</strong> That's the fiddly setup done. Now for the fun part.</p></section>
+<div class="pager"><span></span><a class="btn" href="step-1.html">Next: Step 1, Flash the light on the Pico →</a></div>
+<p class="stuck">Stuck? Tell a colleague the number next to the instruction, like <strong>0.1.2</strong>, so they know exactly where you are.</p>
+</main>
+<footer>Made for the UK Code Club team <span aria-hidden="true">✦</span> Merry Christmas</footer>
+</body>
+</html>
